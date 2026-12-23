@@ -1,5 +1,8 @@
-# ADR-004: Two-Phase AI Simulation & Exhaustive Rust Validator
+# ADR-004: Two-Phase AI Simulation (Narrative + Cartographer Pass) & Exhaustive Rust Validator
 
-- **Status**: Accepted
-- **Decision**: Split `Jump Forward` into Phase 1 (Narrative generation) and Phase 2 (Structured Output extracting `Vec<AtomicOperation>`), followed by an exhaustive `match` deterministic validator checking `region_id` existence, ownership, and graph adjacency / coastal reach. Retry invalid ops up to 2 times with error feedback; drop remaining invalid ops with `validation_warnings`.
-- **Rationale**: Combines creative LLM storytelling with compile-time-verified topological integrity.
+- **Status**: Accepted (Updated in S1)
+- **Decision**: Split `Jump Forward` into:
+  1. **Phase 1 (Narrative Pass)**: High-creativity model generates historical events and diplomatic reactions.
+  2. **Phase 2 (Cartographer Pass)**: Dedicated structured-output pass reconciles narrative outcomes into `Vec<AtomicOperation>` (`TransferRegion`, `SpawnBattalion`, `MoveBattalion`, `UpdateRelation`, `CreatePolity`, `DissolvePolity`) validated against `schemars` JSON Schema.
+  3. **Phase 3 (Deterministic Rust Validator)**: Exhaustive `match` checks `region_id` existence, ownership, graph adjacency / `coastal` naval reach. Invalid ops retry up to 2 times with structured error feedback; remaining invalid ops are dropped with `ValidationWarning`.
+- **Rationale**: Decouples prose quality from strict graph-topological consistency so LLM hallucinations can never corrupt the map state.

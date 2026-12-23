@@ -1,8 +1,11 @@
-# ADR-007: Copyright-Safe Public Hub & Isolated Private Book Import
+# ADR-007: Copyright-Safe Public Hub, License Redlines & Isolated Private Import
 
-- **Status**: Accepted
+- **Status**: Accepted (Updated in S1)
 - **Decision**:
-  1. Official and public scenarios must strictly use public-domain historical facts/texts, CC-licensed worlds, or original fiction.
-  2. Any future "Import Book/Novel into Playable World" feature must operate strictly as a private, user-scoped personal save — never indexing, storing for public distribution, or sharing copyrighted source text on a public hub.
-  3. Public UGC hubs must enforce Notice-and-Takedown workflows and never editorially promote or directly monetize infringing third-party IP.
-- **Rationale**: Separates neutral AI simulation tooling from unauthorized content distribution.
+  1. **Public Scenario License Allowlist**: All public scenarios in `data/scenarios/` MUST declare `ContentLicense` (`PublicDomain`, `Cc0`, `CcBy`, or `Original`).
+  2. **Map & Asset Source Allowlist**: Allowed data/asset sources are `nvkelso/natural-earth-vector` (Public Domain), `wmgeolab/geoBoundaries` (CC-BY), `aourednik/historical-basemaps`, `Azgaar/Fantasy-Map-Generator`, `lipis/flag-icons` (MIT), and `Azgaar/Armoria` (MIT + CC0).
+  3. **Strict License Blocklist**:
+     - **NO AGPL-3.0 code copying**: Never copy code from AGPL-3.0 repositories (e.g., `Open-Historia`, `OpenFrontIO`) into this MIT repository.
+     - **NO GADM redistribution**: Never bundle GADM datasets due to commercial/redistribution restrictions.
+  4. **Private Book/Novel Import**: Any future text/book import feature must remain strictly isolated to private, non-shareable user saves.
+- **Rationale**: Preserves clean MIT commercial viability and eliminates IP/copyleft contamination.
