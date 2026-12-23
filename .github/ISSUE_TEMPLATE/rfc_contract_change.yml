@@ -1,0 +1,28 @@
+name: "RFC Contract Change (Route to S1)"
+description: "Propose a Rust domain model / API DTO change in crates/pax-contracts/."
+title: "[RFC-xxx] <proposed contract change>"
+labels: ["type:rfc-contract", "stage:s1"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Blocking Issue
+      placeholder: "Why can't the current contract v1.x support this requirement?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Rust Struct / Enum Diff
+      placeholder: "Prefer backward-compatible Option<T> fields with #[serde(default)]."
+    validations:
+      required: true
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Downstream Stages Requiring Adaptation
+      options:
+        - label: "S2 (crates/pax-map-pipeline & data/scenarios)"
+        - label: "S3 (crates/pax-server)"
+        - label: "S4 (apps/web)"
+        - label: "S5 (e2e)"

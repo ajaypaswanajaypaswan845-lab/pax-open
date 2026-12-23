@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE")
+
+case "$FIRST_LINE" in
+  "Merge "*|"Revert "*)
+    exit 0
+    ;;
+esac
+
+if ! printf '%s
+' "$FIRST_LINE" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9_-]+\))?(!)?: .{3,72}$'; then
+  echo "ERROR: Commit message violates Conventional Commits 1.0." >&2
+  echo "Expected: <type>(<scope>): <summary (3-72 chars)>" >&2
+  echo "Allowed types: feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert" >&2
+  echo "Got: $FIRST_LINE" >&2
+  exit 1
+fi

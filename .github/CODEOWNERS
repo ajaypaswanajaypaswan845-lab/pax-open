@@ -1,0 +1,10 @@
+# Stage Ownership Matrix (see AGENTS.md & docs/WORKFLOW.md)
+*                               @ajaypaswanajaypaswan845-lab
+/crates/pax-contracts/          @ajaypaswanajaypaswan845-lab
+/packages/contracts-ts/         @ajaypaswanajaypaswan845-lab
+/docs/ADR/                      @ajaypaswanajaypaswan845-lab
+/crates/pax-map-pipeline/       @ajaypaswanajaypaswan845-lab
+/data/scenarios/                @ajaypaswanajaypaswan845-lab
+/crates/pax-server/             @ajaypaswanajaypaswan845-lab
+/apps/web/                      @ajaypaswanajaypaswan845-lab
+/e2e/                           @ajaypaswanajaypaswan845-lab

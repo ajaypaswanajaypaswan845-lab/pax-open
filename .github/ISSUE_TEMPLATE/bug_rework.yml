@@ -1,0 +1,47 @@
+name: "BUG Rework Ticket (Closed-Loop)"
+description: "File a deterministic rework ticket routed to a specific stage (S2/S3/S4)."
+title: "[BUG-xxx] <concise failure summary>"
+labels: ["type:bug-rework"]
+body:
+  - type: dropdown
+    id: target_stage
+    attributes:
+      label: Target Stage
+      options:
+        - "S2 (crates/pax-map-pipeline & data/scenarios)"
+        - "S3 (crates/pax-server)"
+        - "S4 (apps/web)"
+    validations:
+      required: true
+  - type: dropdown
+    id: attempt
+    attributes:
+      label: Rework Attempt (Circuit Breaker at 2/2)
+      options:
+        - "Attempt 1/2"
+        - "Attempt 2/2"
+        - "ESCALATED (Requires Human Decision)"
+    validations:
+      required: true
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Symptom & Root Cause
+      placeholder: "Describe exact failure and suspected crate/module."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Failing Regression Test (Red Test)
+      placeholder: "Path to failing test and exact cargo/pnpm command to reproduce."
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done (DoD)
+      value: |
+        - Only modify files in the target stage directory.
+        - Do not weaken or remove test assertions.
+        - Stage gate passes (`cargo clippy -D warnings` / `pnpm lint:web`) and `reports/gate-sN.json` is updated.

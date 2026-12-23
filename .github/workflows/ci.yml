@@ -1,0 +1,79 @@
+name: CI Quality Gate (Rust + TS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  pr-governance:
+    name: PR Title & Contract Guard
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate Conventional PR Title
+        run: |
+          TITLE="${{ github.event.pull_request.title }}"
+          REGEX='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9_-]+\))?(!)?: .{3,72}$'
+          if [[ ! "$TITLE" =~ $REGEX ]]; then
+            echo "::error::PR title must follow Conventional Commits: <type>(<scope>): <summary>"
+            echo "Got: $TITLE"
+            exit 1
+          fi
+
+      - name: Guard Frozen Rust Contracts
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$CHANGED" | grep -qE '^(crates/pax-contracts/|packages/contracts-ts/src/generated/)'; then
+            LABELS='${{ toJson(github.event.pull_request.labels.*.name) }}'
+            if ! echo "$LABELS" | grep -qE 'type:rfc-contract|stage:s1'; then
+              echo "::error::Contracts were modified without 'type:rfc-contract' or 'stage:s1' label!"
+              exit 1
+            fi
+          fi
+
+  rust-gate:
+    name: Rust fmt, clippy, test & TS export sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy check
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Workspace tests (also regenerates ts-rs types)
+        run: cargo test --workspace
+      - name: Verify generated TS contracts are up to date
+        run: git diff --exit-code packages/contracts-ts/src/generated
+
+  web-gate:
+    name: Web Biome Lint & TypeScript Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm lint:web
+      - run: pnpm typecheck:web

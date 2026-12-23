@@ -1,0 +1,29 @@
+{
+  "name": "pax-open",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "setup:hooks": "git config core.hooksPath .githooks",
+    "contracts:export": "cargo test -p pax-contracts -- --nocapture",
+    "lint:rs": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
+    "lint:web": "biome check .",
+    "lint": "pnpm lint:rs && pnpm lint:web",
+    "typecheck:web": "pnpm -r --if-present typecheck",
+    "test:rs": "cargo test --workspace",
+    "gate:s1": "cargo fmt --all -- --check && cargo clippy -p pax-contracts --all-targets -- -D warnings && cargo test -p pax-contracts && git diff --exit-code packages/contracts-ts/src/generated",
+    "gate:s2": "cargo clippy -p pax-map-pipeline --all-targets -- -D warnings && cargo test -p pax-map-pipeline && cargo run -p pax-map-pipeline -- validate data/scenarios/default_scenario",
+    "gate:s3": "cargo fmt --all -- --check && cargo clippy -p pax-server --all-targets -- -D warnings && cargo test -p pax-server",
+    "gate:s4": "pnpm lint:web && pnpm --filter @pax/web typecheck && pnpm --filter @pax/web build",
+    "gate:s5": "pnpm lint && pnpm test:rs && pnpm --filter @pax/web build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.7.2"
+  }
+}
