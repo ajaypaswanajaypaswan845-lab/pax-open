@@ -1,0 +1,236 @@
+{
+  "id": "mock_tiny",
+  "title": "Aurelia Archipelago (Mock Tiny)",
+  "description": "Minimal 6-region original scenario for contract, validator, and E2E testing.",
+  "startDate": "1848-01-01",
+  "projection": "mercator",
+  "license": "original",
+  "geometryFile": "regions.geojson",
+  "worldBefore": "Three rival maritime powers share the compact Aurelia peninsula in 1848.",
+  "simulationRules": "Respect realistic 19th-century logistics. Coastal regions allow naval projection.",
+  "regions": [
+    {
+      "id": "r1",
+      "name": "North Haven",
+      "regionType": "coastal",
+      "ownerId": "p_north",
+      "neighbors": [
+        "r2",
+        "r4"
+      ],
+      "labelPoint": [
+        1.0,
+        3.0
+      ],
+      "tags": [
+        "port"
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "High Ridge",
+      "regionType": "land",
+      "ownerId": "p_north",
+      "neighbors": [
+        "r1",
+        "r3",
+        "r5"
+      ],
+      "labelPoint": [
+        3.0,
+        3.0
+      ],
+      "tags": [
+        "mountain"
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "East Bay",
+      "regionType": "coastal",
+      "ownerId": "p_east",
+      "neighbors": [
+        "r2",
+        "r6"
+      ],
+      "labelPoint": [
+        5.0,
+        3.0
+      ],
+      "tags": [
+        "port"
+      ]
+    },
+    {
+      "id": "r4",
+      "name": "West Cape",
+      "regionType": "coastal",
+      "ownerId": "p_west",
+      "neighbors": [
+        "r1",
+        "r5"
+      ],
+      "labelPoint": [
+        1.0,
+        1.0
+      ],
+      "tags": [
+        "port"
+      ]
+    },
+    {
+      "id": "r5",
+      "name": "Central Plains",
+      "regionType": "land",
+      "ownerId": "p_west",
+      "neighbors": [
+        "r2",
+        "r4",
+        "r6"
+      ],
+      "labelPoint": [
+        3.0,
+        1.0
+      ],
+      "tags": [
+        "farmland"
+      ]
+    },
+    {
+      "id": "r6",
+      "name": "South Reach",
+      "regionType": "coastal",
+      "ownerId": "p_east",
+      "neighbors": [
+        "r3",
+        "r5"
+      ],
+      "labelPoint": [
+        5.0,
+        1.0
+      ],
+      "tags": [
+        "port"
+      ]
+    }
+  ],
+  "polities": [
+    {
+      "id": "p_north",
+      "name": "Northern Commonwealth",
+      "color": "#2563eb",
+      "flag": {
+        "kind": "armoria",
+        "seed": "p_north_1848",
+        "style": "classic"
+      },
+      "capitalRegionId": "r1",
+      "summary": "Industrializing maritime commonwealth in the north.",
+      "leaderId": "l_north"
+    },
+    {
+      "id": "p_west",
+      "name": "Western Duchy",
+      "color": "#d97706",
+      "flag": {
+        "kind": "armoria",
+        "seed": "p_west_1848",
+        "style": "classic"
+      },
+      "capitalRegionId": "r4",
+      "summary": "Agrarian duchy controlling the fertile central plains.",
+      "leaderId": "l_west"
+    },
+    {
+      "id": "p_east",
+      "name": "Eastern League",
+      "color": "#dc2626",
+      "flag": {
+        "kind": "armoria",
+        "seed": "p_east_1848",
+        "style": "classic"
+      },
+      "capitalRegionId": "r3",
+      "summary": "Merchant confederation dominating eastern sea lanes.",
+      "leaderId": "l_east"
+    }
+  ],
+  "leaders": [
+    {
+      "id": "l_north",
+      "name": "Chancellor Helena Vance",
+      "title": "Chancellor",
+      "polityId": "p_north",
+      "bio": "Pragmatic reformer focused on rail and naval trade.",
+      "traits": [
+        "reformer",
+        "maritime"
+      ]
+    },
+    {
+      "id": "l_west",
+      "name": "Duke Marcus Thorne",
+      "title": "Grand Duke",
+      "polityId": "p_west",
+      "bio": "Traditionalist commander defending ancestral borders.",
+      "traits": [
+        "defensive",
+        "aristocrat"
+      ]
+    },
+    {
+      "id": "l_east",
+      "name": "Doge Matteo Conti",
+      "title": "Doge",
+      "polityId": "p_east",
+      "bio": "Shrewd financier leveraging trade embargoes.",
+      "traits": [
+        "merchant",
+        "diplomat"
+      ]
+    }
+  ],
+  "battalions": [
+    {
+      "id": "b1",
+      "name": "1st Northern Guard",
+      "ownerId": "p_north",
+      "regionId": "r1",
+      "strength": 100
+    },
+    {
+      "id": "b2",
+      "name": "Western Lancers",
+      "ownerId": "p_west",
+      "regionId": "r5",
+      "strength": 90
+    },
+    {
+      "id": "b3",
+      "name": "Eastern Marines",
+      "ownerId": "p_east",
+      "regionId": "r3",
+      "strength": 95
+    }
+  ],
+  "relations": [
+    {
+      "polityA": "p_north",
+      "polityB": "p_west",
+      "score": -20,
+      "status": "hostile"
+    },
+    {
+      "polityA": "p_north",
+      "polityB": "p_east",
+      "score": 15,
+      "status": "neutral"
+    },
+    {
+      "polityA": "p_west",
+      "polityB": "p_east",
+      "score": 10,
+      "status": "neutral"
+    }
+  ]
+}
